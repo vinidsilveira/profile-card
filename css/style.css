@@ -1,0 +1,210 @@
+/* RESET & BASE */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* VARIÁVEIS CSS (Design Tokens) */
+:root {
+  --bg: #0f0f13;
+  --card-bg: #18181f;
+  --card-border: rgba(255, 255, 255, 0.07);
+  --accent: #c8a96e; /* dourado suave */
+  --accent-glow: rgba(200, 169, 110, 0.15);
+  --text-primary: #f0ede8;
+  --text-secondary: #8b8794;
+  --font-title: "Playfair Display", serif;
+  --font-body: "DM Sans", sans-serif;
+  --radius: 24px;
+  --transition: 0.3s ease;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  /* Textura sutil de fundo */
+  background-image: radial-gradient(
+    ellipse 80% 60% at 50% -10%,
+    rgba(200, 169, 110, 0.08),
+    transparent
+  );
+}
+
+/* CARTÃO */
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 380px; /* largura máxima do cartão*/
+
+  display: flex;
+  flex-direction: column; /* coloca filhos em coluna */
+  align-items: center; /*centraliza no eixo horizontal */
+  gap: 16px; /*espaçamento entre cada elemento filho */
+
+  /* sombra para dar profundidade */
+  box-shadow:
+    0 0 0 1px var(--card-border),
+    0 32px 64px rgba(0, 0, 0, 0.4),
+    0 0 80px var(--accent-glow);
+
+  /* animação de entrada */
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FOTO DE PERFIL */
+.avatar-wrapper {
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  display: block;
+}
+
+/* efeito de "online" */
+.avatar-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  background: #4ade80;
+  border-radius: 50%;
+  border: 3px solid var(--card-bg);
+}
+
+/* TEXTOS */
+.name {
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.role {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.bio {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.6;
+  max-width: 280px;
+}
+
+/* DIVISOR */
+.divider {
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  border-radius: 2px;
+  margin: 4px 0;
+}
+
+/* LINKS REDES SOCIAIS */
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+/* cada ícone é um link */
+.social-link {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.03);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--text-secondary);
+  text-decoration: none;
+
+  /* transição suave no hover */
+  transition: all var(--transition);
+}
+
+/* HOVER EFFECT */
+.social-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-glow);
+  transform: translateY(-3px); /* sobe levemente */
+}
+
+.social-link svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* BOTÂO DE CONTATO */
+.btn-contact {
+  margin-top: 8px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-width: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-contact:hover {
+  background: var(--accent);
+  color: #0f0f13;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 420px) {
+  .card {
+    padding: 36px 28px;
+  }
+}
